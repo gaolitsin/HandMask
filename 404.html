@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>404 — Página não encontrada | HandMask</title>
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/jw200kBQ/Logo-Hand-Mask.png">
+  <style>
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px;
+      color: #f7f7f7; background:
+        radial-gradient(ellipse at 50% 15%, rgba(255,255,255,.10), transparent 42%),
+        radial-gradient(ellipse at 85% 85%, rgba(150,150,150,.08), transparent 35%), #080808;
+    }
+    main { width: min(100%, 560px); text-align: center; padding: 48px 30px; border: 1px solid rgba(255,255,255,.13);
+      border-radius: 28px; background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
+      box-shadow: 0 24px 90px rgba(0,0,0,.45); }
+    .logo { width: 62px; height: 62px; object-fit: contain; margin-bottom: 24px; }
+    .code { margin: 0; font-size: clamp(76px, 18vw, 116px); line-height: .95; letter-spacing: -.09em; font-weight: 850;
+      background: linear-gradient(135deg, #fff 20%, #888 100%); color: transparent; background-clip: text; }
+    h1 { margin: 22px 0 10px; font-size: clamp(22px, 5vw, 30px); letter-spacing: -.04em; }
+    p { margin: 0 auto 28px; max-width: 390px; color: #aaa; line-height: 1.65; font-size: 15px; }
+    a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px;
+      border-radius: 999px; color: #080808; background: #fff; text-decoration: none; font-weight: 750; transition: transform .2s, background .2s; }
+    a:hover { transform: translateY(-2px); background: #e8e8e8; }
+    a:focus-visible { outline: 3px solid #999; outline-offset: 4px; }
+    .brand { margin-top: 30px; color: #686868; font-size: 12px; letter-spacing: .08em; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="https://i.postimg.cc/jw200kBQ/Logo-Hand-Mask.png" alt="Logo HandMask">
+    <p class="code" aria-label="Erro 404">404</p>
+    <h1>Essa página não foi encontrada.</h1>
+    <p>Talvez o endereço esteja incorreto ou a página tenha sido movida. Volte para o início e continue sua conversa na HandMask.</p>
+    <a href="./" aria-label="Voltar para o início"><span aria-hidden="true">←</span> Voltar para o início</a>
+    <div class="brand">HandMask · Sua voz. Suas ideias. Seu espaço.</div>
+  </main>
+</body>
+</html>
