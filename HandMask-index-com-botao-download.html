@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09080e">
+<link rel="icon" type="image/png" href="https://i.postimg.cc/jw200kBQ/Logo-Hand-Mask.png">
+<title>HandMask — Sua voz. Suas ideias. Seu espaço.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+:root{--bg:#09080e;--panel:#111019;--panel2:#171522;--line:#282435;--muted:#9691a7;--text:#f7f5fb;--purple:#8b35ff;--purple2:#6418d9;--pink:#c044ff;--danger:#ff5577;--green:#42d49b;--radius:19px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#24113c 0,transparent 42%),var(--bg);color:var(--text);font-family:"DM Sans",system-ui,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}.app{max-width:1440px;margin:auto;display:grid;grid-template-columns:250px minmax(0,680px) 300px;gap:25px;padding:22px 24px;min-height:100vh}.sidebar{position:sticky;top:22px;height:calc(100vh - 44px);display:flex;flex-direction:column}.brand{display:block;width:190px;max-width:100%;height:auto;object-fit:contain;margin:0 0 34px 3px}.nav{display:grid;gap:8px}.nav button,.side-action{border:0;background:transparent;color:#d8d4e1;padding:13px 15px;border-radius:14px;text-align:left;font-weight:600;display:flex;align-items:center;gap:14px;font-size:15px}.nav button:hover,.nav button.active{background:linear-gradient(100deg,#5514a9,#29143f);color:white}.nav .ico{width:22px;text-align:center;font-size:19px}.primary{border:0;color:white;background:linear-gradient(110deg,var(--purple2),var(--purple));padding:14px 18px;border-radius:14px;font-weight:800;box-shadow:0 8px 25px #711ce533}.compose-open{margin-top:22px;width:100%}.side-bottom{margin-top:auto;border:1px solid var(--line);border-radius:17px;padding:14px;color:var(--muted);font-size:12px;line-height:1.5}.main{min-width:0}.topbar{display:flex;gap:12px;align-items:center;margin-bottom:20px}.search{flex:1;position:relative}.search input{width:100%;background:#100e18;border:1px solid var(--line);border-radius:30px;padding:13px 18px 13px 43px;color:white;outline:none}.search span{position:absolute;left:16px;top:11px;color:var(--muted)}.mobile-brand{display:none;width:150px}.tabs{display:flex;gap:25px;border-bottom:1px solid var(--line);margin-bottom:18px}.tabs button{border:0;background:none;color:var(--muted);padding:12px 4px 14px;font-weight:700;position:relative}.tabs button.active{color:white}.tabs button.active:after{content:"";height:3px;position:absolute;bottom:-1px;left:0;right:0;border-radius:5px;background:var(--purple)}.composer,.post,.right-card,.empty,.auth-card{background:linear-gradient(145deg,#14121e,#100f17);border:1px solid var(--line);border-radius:var(--radius)}.composer{padding:17px;margin-bottom:18px}.composer-head{display:flex;gap:12px}.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#302342;display:grid;place-items:center;flex-shrink:0;color:#fff;font-weight:800}.composer textarea{width:100%;min-height:74px;resize:vertical;background:transparent;border:0;color:white;outline:none;padding:9px 0}.composer-actions{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:13px;margin-top:8px;gap:10px}.muted{color:var(--muted)}.file-label{color:#cda7ff;font-weight:700;font-size:13px;cursor:pointer}.file-label input{display:none}.post{padding:17px;margin-bottom:16px;overflow:hidden}.post-head{display:flex;align-items:center;gap:11px}.post-meta{min-width:0;flex:1}.post-name{font-weight:800;font-size:14px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}.dev-badge{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#ffe27a,#ffbd24);color:#382400;border:1px solid #ffdf70;border-radius:6px;padding:2px 7px;font-size:10px;font-weight:900;letter-spacing:.45px;line-height:1.35;box-shadow:0 2px 10px #ffbf2433;vertical-align:middle}.profile-dev-badge{font-size:11px;padding:3px 8px}.post-handle{font-size:12px;color:var(--muted);margin-top:2px}.more{border:0;background:transparent;color:var(--muted);font-size:23px;padding:3px 8px}.post-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;margin:15px 0 12px;font-size:14px}.post-image{width:100%;max-height:570px;object-fit:cover;border-radius:14px;border:1px solid #30283d;display:block;background:#0b0910}.post-actions{display:flex;justify-content:space-between;align-items:center;gap:5px;padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}.post-actions button{background:none;border:0;color:var(--muted);padding:7px 6px;border-radius:10px;font-size:12px;display:flex;align-items:center;gap:6px}.post-actions button:hover{background:#211a2e;color:white}.post-actions button.liked{color:#ff5c9a}.post-actions button.reposted{color:#54d6a2}.post-menu{display:none;position:absolute;right:12px;top:44px;z-index:3;background:#211d2c;border:1px solid #3b334b;border-radius:12px;padding:6px;min-width:185px;box-shadow:0 15px 40px #0009}.post-menu.open{display:block}.post-menu button{display:block;width:100%;text-align:left;border:0;background:none;color:white;padding:10px;border-radius:8px;font-size:13px}.post-menu button:hover{background:#38264f}.post-wrap{position:relative}.comments{display:none;border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.comments.open{display:block}.comment{font-size:13px;padding:8px 0;border-bottom:1px solid #252130}.comment strong{margin-right:5px}.comment-form{display:flex;gap:8px;margin-top:10px}.comment-form input{flex:1;min-width:0;background:#0c0b12;border:1px solid var(--line);border-radius:12px;padding:10px;color:white}.comment-form button{border:0;background:var(--purple2);color:white;border-radius:11px;padding:0 14px}.right{position:sticky;top:22px;height:max-content;display:grid;gap:16px}.right-card{padding:17px}.right-card h3{margin:0 0 15px;font-size:15px}.trend{padding:9px 0;border-bottom:1px solid var(--line)}.trend:last-child{border:0}.trend small{display:block;color:var(--muted);margin-top:4px}.right-card p{font-size:13px;line-height:1.55;color:var(--muted)}.empty{text-align:center;padding:42px 20px;color:var(--muted)}.empty strong{display:block;color:white;margin-bottom:7px}.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:18px;z-index:20}.modal.open{display:grid}.modal-box{width:min(440px,100%);background:#15121e;border:1px solid #3a3049;border-radius:22px;padding:24px;box-shadow:0 25px 90px #000b}.modal-box h2{margin:0 0 8px}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:12px;color:#c6bfd3}.field input{width:100%;background:#0c0b12;border:1px solid var(--line);border-radius:12px;padding:12px;color:white;outline:none}.modal-box .primary{width:100%;margin-top:8px}.secondary:disabled{cursor:wait;opacity:.65}.secondary{width:100%;background:#211b2d;color:white;border:1px solid #3b304a;border-radius:12px;padding:12px;margin-top:10px;font-weight:700}.close{float:right;border:0;background:none;color:var(--muted);font-size:22px}.notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#211b2d;border:1px solid #55436c;padding:12px 18px;border-radius:12px;z-index:50;display:none;max-width:90%;font-size:13px}.toast.show{display:block}.profile-row{display:flex;align-items:center;gap:12px}.profile-page{background:linear-gradient(145deg,#14121e,#100f17);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:14px}.profile-cover{height:110px;border-radius:15px;background:linear-gradient(110deg,#39146d,#171022 65%,#5d1b83);margin-bottom:-38px}.profile-head{display:flex;align-items:end;gap:14px;padding:0 14px}.profile-big-avatar{width:92px;height:92px;border:4px solid #14121e;border-radius:50%;object-fit:cover;background:#302342;display:grid;place-items:center;font-size:28px;font-weight:800}.profile-head-info{padding-bottom:8px;min-width:0}.profile-head-info h2{font-size:20px;margin:0 0 3px}.profile-stats{display:flex;gap:22px;margin:18px 14px;color:var(--muted);font-size:13px}.profile-stats strong{color:white}.profile-bio{white-space:pre-wrap;line-height:1.55;margin:0 14px 16px;font-size:14px}.profile-url{font-size:12px;color:#cda7ff;overflow-wrap:anywhere;margin:0 14px 18px}.profile-edit{border-top:1px solid var(--line);padding-top:17px;margin-top:14px}.profile-edit h3{margin:0 0 12px}.profile-edit input,.profile-edit textarea{width:100%;background:#0c0b12;border:1px solid var(--line);border-radius:12px;padding:12px;color:white;outline:none}.profile-edit textarea{min-height:85px;resize:vertical}.profile-edit .field{margin:10px 0}.profile-edit .primary{width:100%}.profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 14px}.profile-actions button{width:auto;margin:0}.profile-feed-title{margin:22px 0 12px;font-size:16px}@media(max-width:700px){.profile-page{padding:13px}.profile-head{padding:0 5px;gap:10px}.profile-big-avatar{width:78px;height:78px}.profile-stats{margin-left:5px}.profile-bio,.profile-url{margin-left:5px;margin-right:5px}.profile-actions{margin-left:5px}}.hidden{display:none!important}.card-export{position:fixed;left:-99999px;top:0;width:900px;padding:40px;background:#0c0914;color:white;font-family:"DM Sans",sans-serif}.export-inner{border:2px solid #7132bd;border-radius:28px;padding:30px;background:linear-gradient(145deg,#1b1230,#09080e)}.export-logo{width:220px;max-height:65px;object-fit:contain;margin-bottom:25px}.export-user{font-weight:800;font-size:23px}.export-handle{color:#b8a9ca;font-size:16px;margin:4px 0 20px}.export-text{font-size:27px;line-height:1.4;white-space:pre-wrap;margin-bottom:20px}.export-photo{width:100%;max-height:540px;object-fit:cover;border-radius:18px}.export-footer{display:flex;justify-content:space-between;color:#bda3e2;font-size:14px;margin-top:25px}
+@media(max-width:1100px){.app{grid-template-columns:210px minmax(0,1fr);max-width:950px}.right{display:none}}
+@media(max-width:700px){.app{display:block;padding:12px 12px 88px}.sidebar{display:none}.mobile-brand{display:block}.topbar{margin-bottom:12px}.search input{padding:11px 14px 11px 38px}.tabs{margin-bottom:12px}.composer{padding:13px}.post{padding:13px}.post-actions button{font-size:11px;gap:4px}.bottom-nav{position:fixed;display:flex!important;bottom:0;left:0;right:0;background:#100e18ed;backdrop-filter:blur(15px);border-top:1px solid var(--line);justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:10}.bottom-nav button{background:none;border:0;color:var(--muted);font-size:19px;display:grid;gap:3px;justify-items:center}.bottom-nav span{font-size:9px}.bottom-nav button.active{color:#c69aff}.post-image{max-height:430px}}
+.bottom-nav{display:none}
+
+/* HandMask refresh: monochrome gradients, theme modes and new screens */
+:root{--bg:#080808;--panel:#111;--panel2:#191919;--line:#303030;--muted:#a0a0a0;--text:#f8f8f8;--purple:#8b8b8b;--purple2:#303030;--pink:#cfcfcf}
+body{background:radial-gradient(ellipse at 50% -25%,#343434 0,transparent 44%),linear-gradient(135deg,#050505,#111 55%,#050505),var(--bg)}
+.nav button:hover,.nav button.active{background:linear-gradient(105deg,#333,#111 72%,#292929)}
+.primary{background:linear-gradient(115deg,#252525,#777 52%,#292929);color:#fff;box-shadow:0 8px 25px #fff1}
+.composer,.post,.right-card,.empty,.profile-page{background:linear-gradient(145deg,#191919,#0d0d0d 65%,#171717);border-color:#303030}
+.profile-topline{position:relative;margin-bottom:0}.profile-topline .profile-cover{margin-bottom:-38px}.profile-topline #editProfileButton{position:absolute;right:5px;top:12px;width:auto;margin:0;padding:9px 13px;background:linear-gradient(120deg,#292929,#555);border-color:#666}
+.verified-badge{width:17px;height:17px;object-fit:contain;vertical-align:middle;display:inline-block;filter:drop-shadow(0 1px 3px #fff4)}
+.page-panel{background:linear-gradient(145deg,#181818,#0c0c0c);border:1px solid var(--line);border-radius:19px;padding:20px;margin-top:14px}.page-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.page-heading h1{margin:0;font-size:24px}.page-heading p{margin:5px 0 0;color:var(--muted);font-size:13px}.page-heading .primary{width:auto;white-space:nowrap}
+.community-card,.notification-card{padding:15px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(120deg,#1b1b1b,#101010);margin:10px 0}.community-card h3{margin:0 0 5px}.community-card p{color:var(--muted);font-size:13px}.community-card button{width:auto;margin:5px 8px 0 0;padding:9px 13px}.notification-card{display:flex;gap:11px;align-items:flex-start}.notification-card p{margin:0;line-height:1.45}.notification-card small{display:block;color:var(--muted);margin-top:5px}
+#avatarCropCanvas{width:min(320px,100%);aspect-ratio:1;border-radius:50%;background:#080808;border:2px solid #555;display:block;margin:10px auto;touch-action:none;cursor:grab}#avatarZoom{width:100%}
+#imageLightbox{background:#000f;z-index:40;gap:12px;align-content:center}.lightbox-close{position:absolute;top:18px;right:22px;background:#222;color:#fff;border:1px solid #555;border-radius:50%;width:42px;height:42px;font-size:25px}.lightbox-image,#lightboxImage{max-width:min(92vw,1200px);max-height:78vh;object-fit:contain;transition:transform .15s;cursor:zoom-in}.lightbox-hint{color:#ddd;font-size:12px}.lightbox-controls{display:flex;gap:10px}.lightbox-controls button{background:#222;color:white;border:1px solid #555;border-radius:10px;padding:8px 15px}
+body.light{--bg:#f2f2f2;--panel:#fff;--panel2:#f7f7f7;--line:#dedede;--muted:#666;--text:#171717;background:radial-gradient(ellipse at 50% -25%,#ddd 0,transparent 44%),linear-gradient(135deg,#fff,#eee 55%,#fff);color:var(--text)}
+body.light .composer,body.light .post,body.light .right-card,body.light .empty,body.light .profile-page,body.light .page-panel{background:linear-gradient(145deg,#fff,#f5f5f5);border-color:#ddd;color:#171717}
+body.light .nav button{color:#333}body.light .nav button:hover,body.light .nav button.active{background:linear-gradient(105deg,#ddd,#f5f5f5);color:#111}body.light .search input,body.light .field input,body.light .field textarea,body.light .profile-edit input,body.light .profile-edit textarea,body.light .comment-form input{background:#fff;color:#111;border-color:#ccc}body.light .modal-box{background:#fff;color:#111;border-color:#ddd}body.light .secondary{background:#eee;color:#111;border-color:#ccc}body.light .empty strong,body.light .profile-stats strong{color:#111}body.light .bottom-nav{background:#fffffff0;border-color:#ddd}body.light .bottom-nav button{color:#555}body.light .tabs button.active{color:#111}
+@media(max-width:700px){.page-panel{padding:14px}.page-heading{align-items:flex-start;flex-direction:column}.page-heading .primary{width:auto}.profile-topline #editProfileButton{top:8px;right:0}.profile-head{padding-right:0}}
+
+
+/* Correção pontual: remove o banner do perfil e reserva espaço para o botão */
+.profile-topline{position:relative;height:42px;margin:0 0 8px}
+.profile-topline .profile-cover{display:none!important}
+.profile-topline #editProfileButton{position:absolute;top:0;right:0;margin:0}
+
+.crop-overlay{position:fixed;inset:0;z-index:1200;background:#000d;display:none;align-items:center;justify-content:center;padding:14px}.crop-overlay.open{display:flex}.crop-dialog{width:min(440px,100%);max-height:92vh;overflow:auto;background:var(--panel,#111);color:var(--text,#fff);border:1px solid var(--line,#333);border-radius:20px;padding:18px}.crop-stage{position:relative;width:min(320px,75vw);aspect-ratio:1;margin:12px auto;border-radius:50%;overflow:hidden;touch-action:none}.crop-stage canvas{width:100%;height:100%;touch-action:none}.crop-grid{position:absolute;inset:0;border-radius:50%;pointer-events:none;border:1px solid #fff9;background:linear-gradient(90deg,transparent 33%,#fff8 33.3%,transparent 33.6%,transparent 66%,#fff8 66.3%,transparent 66.6%),linear-gradient(transparent 33%,#fff8 33.3%,transparent 33.6%,transparent 66%,#fff8 66.3%,transparent 66.6%)}.crop-actions{display:flex;gap:10px}.crop-actions button{flex:1}.profile-name-link{color:inherit;text-decoration:none;cursor:pointer}.profile-name-link:hover{text-decoration:underline}.inline-comments{display:none;border-top:1px solid var(--line);margin-top:10px;padding:10px 2px}.inline-comments.open{display:block}.inline-comment{padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.inline-comment-form{display:flex;gap:8px;margin-top:10px}.inline-comment-form input{min-width:0;flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text)}
+
+.download-top-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;min-height:42px;padding:0 14px;border:1px solid #7132bd;border-radius:24px;background:linear-gradient(110deg,#4d168c,#782bd1);color:#fff;text-decoration:none;font-size:13px;font-weight:800;box-shadow:0 5px 18px #711ce522;transition:transform .18s,filter .18s}
+.download-top-btn:hover{transform:translateY(-1px);filter:brightness(1.12)}
+.download-top-btn svg{width:16px;height:16px}
+@media(max-width:700px){.download-top-btn{min-height:38px;padding:0 10px;gap:5px;font-size:12px}.download-top-btn svg{width:15px;height:15px}.topbar{gap:7px}.topbar .more{padding:3px 5px}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <img class="brand" src="https://i.postimg.cc/y3JH9rPB/Letreiro-e-Logo-Hand-Mask.png" alt="HandMask">
+  <nav class="nav">
+    <button class="active" data-nav="home"><span class="ico">⌂</span> Início</button>
+    <button data-nav="explore"><span class="ico">⌕</span> Explorar</button>
+    <button data-nav="communities"><span class="ico">♧</span> Comunidades</button>
+    <button data-nav="notifications"><span class="ico">♧</span> Notificações</button>
+    <button data-nav="profile"><span class="ico">♙</span> Perfil</button>
+  </nav>
+  <button class="primary compose-open" id="openComposer">＋ Criar publicação</button>
+  <div class="side-bottom">HandMask<br>Sua voz. Suas ideias. Seu espaço.</div>
+</aside>
+<main class="main">
+  <div class="topbar">
+    <img class="mobile-brand" src="https://i.postimg.cc/y3JH9rPB/Letreiro-e-Logo-Hand-Mask.png" alt="HandMask">
+    <div class="search"><span>⌕</span><input id="searchInput" placeholder="Buscar no HandMask..."></div>
+    <a class="download-top-btn" href="download/baixar.html" title="Baixar HandMask" aria-label="Baixar HandMask">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg>
+      <span>Baixar</span>
+    </a>
+    <button class="more" id="themeToggle" title="Alternar tema">◐</button><button class="more" id="accountButton" title="Conta">☻</button>
+  </div>
+  <div class="tabs"><button class="active" id="forYou">Para você</button><button id="following">Seguindo</button></div>
+  <section class="composer" id="composer">
+    <div class="composer-head">
+      <div class="avatar" id="myAvatar">H</div>
+      <div style="flex:1;min-width:0">
+        <textarea id="postText" maxlength="1500" placeholder="O que está acontecendo? Compartilhe uma ideia..."></textarea>
+      </div>
+    </div>
+    <div id="imagePreview" class="hidden" style="margin:8px 0 12px 54px"><img id="previewImg" class="post-image" alt="Prévia da foto"><button id="removeImage" class="secondary" style="width:auto;padding:7px 12px">Remover foto</button></div>
+    <div class="composer-actions">
+      <label class="file-label">▧ Adicionar foto <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp"></label>
+      <span class="muted" id="charCount">0/1500</span>
+      <button class="primary" id="publishButton" style="padding:10px 17px">Publicar</button>
+    </div>
+  </section>
+  <div id="feed"><div class="empty"><strong>Bem-vindo à HandMask</strong>Entre na sua conta para começar a publicar e interagir.</div></div>
+  <section id="profilePage" class="profile-page hidden">
+    <div class="profile-topline"><div class="profile-cover"></div><button id="editProfileButton" class="secondary hidden">✎ Editar perfil</button></div>
+    <div class="profile-head"><div id="profileAvatar" class="profile-big-avatar">H</div><div class="profile-head-info"><h2 id="profileDisplayName">Perfil HandMask</h2><div class="muted" id="profileUsername">@usuario</div></div></div>
+    <div class="profile-stats"><span><strong id="profileFollowers">0</strong> seguidores</span><span><strong id="profileFollowing">0</strong> seguindo</span><span><strong id="profilePosts">0</strong> publicações</span></div>
+    <p class="profile-bio" id="profileBio">Este perfil ainda não adicionou uma bio.</p>
+    <div class="profile-url" id="profileUrl"></div>
+    <div class="profile-actions" id="profileActions"></div>
+
+    <h3 class="profile-feed-title">Publicações</h3>
+    <div id="profilePostsFeed"></div>
+  </section>
+  <section id="explorePage" class="page-panel hidden"><div class="page-heading"><div><h1>Explorar</h1><p>Descubra publicações e pessoas na HandMask.</p></div></div><div class="field"><input id="exploreSearch" placeholder="Buscar publicações por texto ou pessoa..."></div><div id="exploreResults"></div></section>
+  <section id="communitiesPage" class="page-panel hidden"><div class="page-heading"><div><h1>Comunidades</h1><p>Encontre pessoas que gostam dos mesmos assuntos.</p></div><button class="primary" id="createCommunityButton">＋ Criar comunidade</button></div><div id="communitiesList"></div></section>
+  <section id="notificationsPage" class="page-panel hidden"><div class="page-heading"><div><h1>Notificações</h1><p>Acompanhe as interações com seu perfil.</p></div></div><div id="notificationsList"></div></section>
+</main>
+<aside class="right">
+  <div class="right-card"><h3>✦ Assuntos para descobrir</h3><div class="trend">#Tecnologia<small>Conversas sobre novidades e inovação</small></div><div class="trend">#Cinema<small>Filmes, séries e cultura</small></div><div class="trend">#Games<small>Comunidade gamer</small></div><div class="trend">#Brasil<small>Assuntos do dia</small></div></div>
+  <div class="right-card"><h3>Sobre a HandMask</h3><p>Um espaço para compartilhar ideias, fotografias e conversas. Publique, descubra pessoas e participe.</p></div>
+</aside>
+</div>
+<nav class="bottom-nav">
+  <button class="active" data-nav="home">⌂<span>Início</span></button><button data-nav="explore">⌕<span>Explorar</span></button><button id="mobileCreate">＋<span>Publicar</span></button><button data-nav="notifications">♧<span>Alertas</span></button><button data-nav="profile">♙<span>Perfil</span></button>
+</nav>
+
+<div class="modal" id="authModal"><div class="modal-box">
+  <button class="close" data-close="authModal">×</button>
+  <img src="https://i.postimg.cc/jw200kBQ/Logo-Hand-Mask.png" alt="HandMask" style="width:58px;height:58px;object-fit:contain;margin-bottom:10px">
+  <h2 id="authTitle">Entre na HandMask</h2><p class="muted" style="font-size:13px">Acesse sua conta ou crie seu perfil.</p>
+  <div class="field" id="nameField"><label>Nome de exibição</label><input id="displayName" placeholder="Como quer aparecer?"></div>
+  <div class="field"><label>E-mail</label><input id="email" type="email" autocomplete="email" placeholder="voce@email.com"></div>
+  <div class="field"><label>Senha</label><input id="password" type="password" autocomplete="current-password" placeholder="Sua senha"></div>
+  <button class="primary" id="authSubmit">Entrar</button>
+  <div id="googleActions">
+    <button class="secondary" id="googleSignIn">↗ Entrar com Google</button>
+    <button class="secondary" id="googleSignUp">＋ Criar conta com Google</button>
+  </div>
+  <div class="notice" id="authNotice">Entre com seu e-mail e senha ou use sua conta Google. Se for a primeira vez com Google, a HandMask cria seu cadastro automaticamente.</div>
+  <button class="secondary" id="toggleAuth">Não tem conta? Criar conta</button>
+</div></div>
+<div class="modal" id="commentModal"><div class="modal-box"><button class="close" data-close="commentModal">×</button><h2>Comentários</h2><div id="commentList"></div><div class="comment-form"><input id="commentInput" placeholder="Escreva um comentário..."><button id="sendComment">Enviar</button></div></div></div>
+<div class="modal" id="profileEditModal"><div class="modal-box"><button class="close" data-close="profileEditModal">×</button><h2>Editar perfil</h2><div class="field"><label>Nome</label><input id="editDisplayName" maxlength="60" placeholder="Seu nome"></div><div class="field"><label>Arroba (sem @)</label><input id="editUsername" maxlength="24" placeholder="seuarroba"></div><div class="notice" id="usernameCooldown"></div><div class="field"><label>Bio</label><textarea id="editBio" maxlength="160" placeholder="Conte um pouco sobre você..."></textarea></div><div class="field"><label>Foto de perfil</label><input id="avatarInput" type="file" accept="image/jpeg,image/png,image/webp"></div><div id="avatarCropWrap" class="hidden"><p class="muted">Foto selecionada.</p><div id="avatarCropPreview"></div><button type="button" class="secondary" id="openAvatarCrop">Ajustar corte</button></div><button class="primary" id="saveProfile">Salvar alterações</button></div></div>
+<div class="crop-overlay" id="avatarCropOverlay"><div class="crop-dialog"><h2>Recortar foto</h2><p class="muted">Arraste a imagem e ajuste o zoom. Use a grade para centralizar.</p><div class="crop-stage"><canvas id="avatarCropCanvas" width="320" height="320"></canvas><div class="crop-grid"></div></div><input id="avatarZoom" type="range" min="1" max="3" step="0.01" value="1" style="width:100%"><div class="crop-actions"><button class="secondary" id="cancelAvatarCrop">Cancelar</button><button class="primary" id="applyAvatarCrop">Salvar imagem</button></div></div></div><div class="modal" id="imageLightbox"><button class="lightbox-close" data-close="imageLightbox">×</button><img id="lightboxImage" alt="Imagem ampliada da publicação"><div class="lightbox-hint">Use a roda do mouse ou os botões para ampliar.</div><div class="lightbox-controls"><button id="zoomOut">−</button><button id="zoomReset">100%</button><button id="zoomIn">＋</button></div></div>
+<div class="modal" id="communityModal"><div class="modal-box"><button class="close" data-close="communityModal">×</button><h2>Criar comunidade</h2><div class="field"><label>Nome</label><input id="communityName" maxlength="48" placeholder="Ex.: Gamers BR"></div><div class="field"><label>Descrição</label><textarea id="communityDescription" maxlength="220" placeholder="Sobre o que é a comunidade?"></textarea></div><button class="primary" id="saveCommunity">Criar comunidade</button></div></div>
+<div class="card-export" id="cardExport"><div class="export-inner"><img class="export-logo" src="https://i.postimg.cc/y3JH9rPB/Letreiro-e-Logo-Hand-Mask.png" alt="HandMask"><div class="export-user" id="exportUser"></div><div class="export-handle" id="exportHandle"></div><div class="export-text" id="exportText"></div><img class="export-photo hidden" id="exportPhoto" alt=""><div class="export-footer"><span>Sua voz. Suas ideias. Seu espaço.</span><span>HandMask</span></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SUPABASE_URL = "https://deaoogdikqlgeftfonzx.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_tvcIl0lhKDc1hXjPMiUvVA_tOa1TpQ1";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+let currentUser = null, profile = null, selectedImage = null, authMode = "login", activeCommentPost = null, viewedProfile = null;
+
+const $ = id => document.getElementById(id);
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200)}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const VERIFIED_USER_ID="cfc0bf73-f1ab-44d0-a8b5-9144b9fae1c3";
+function verifiedBadge(userId){return userId===VERIFIED_USER_ID?`<img class="verified-badge" src="https://i.postimg.cc/8fCFqMCG/verificado.png" alt="Conta verificada" title="Conta verificada">`:""}
+function devBadge(isDev,profile=false){return isDev?`<span class="dev-badge${profile?" profile-dev-badge":""}" title="Desenvolvedor da HandMask">◆ DEV</span>`:""}
+function initials(s="H"){return s.trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase()||"H"}
+function avatarHTML(p){return p?.avatar_url?`<img class="avatar" src="${esc(p.avatar_url)}" alt="">`:`<div class="avatar">${esc(initials(p?.display_name||"HandMask"))}</div>`}
+function openModal(id){$(id).classList.add("open")}function closeModal(id){$(id).classList.remove("open")}
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
+function showAuth(){openModal("authModal")}
+function setAuthMode(mode){authMode=mode;$("authTitle").textContent=mode==="login"?"Entre na HandMask":"Crie sua conta";$("authSubmit").textContent=mode==="login"?"Entrar":"Criar conta";$("nameField").classList.toggle("hidden",mode==="login");$("toggleAuth").textContent=mode==="login"?"Não tem conta? Criar conta":"Já tem conta? Entrar";$("authNotice").textContent=mode==="login"?"Já tem uma conta? Entre com e-mail e senha ou com Google. Se sua conta Google já foi usada na HandMask, você entrará nela.":"Primeira vez aqui? Crie sua conta com e-mail e senha ou use Criar conta com Google. O Google cria seu perfil automaticamente."}
+$("toggleAuth").onclick=()=>setAuthMode(authMode==="login"?"signup":"login");
+$("accountButton").onclick=()=>currentUser?signOut():showAuth();
+$("authSubmit").onclick=async()=>{
+ const email=$("email").value.trim(),password=$("password").value,display_name=$("displayName").value.trim();
+ if(!email||!password){toast("Preencha e-mail e senha.");return}
+ let r;
+ if(authMode==="signup"){if(!display_name){toast("Informe seu nome.");return}r=await db.auth.signUp({email,password,options:{data:{display_name}}})}
+ else r=await db.auth.signInWithPassword({email,password});
+ if(r.error){toast(r.error.message);return}
+ if(authMode==="signup"&&!r.data.session){toast("Conta criada! Confira seu e-mail para confirmar o cadastro.");closeModal("authModal");return}
+ closeModal("authModal");toast(authMode==="login"?"Login realizado!":"Conta criada!");await loadSession();
+};
+async function signOut(){await db.auth.signOut();currentUser=null;profile=null;updateAccount();renderFeed([]);toast("Você saiu da conta.")}
+function updateAccount(){$("accountButton").textContent=currentUser?"↪":"☻";if(profile?.avatar_url){$("myAvatar").innerHTML=`<img class="avatar" src="${esc(profile.avatar_url)}" alt="">`}else $("myAvatar").textContent=initials(profile?.display_name||"H")}
+async function loadSession(){
+ const {data:{session}}=await db.auth.getSession();currentUser=session?.user||null;
+ if(currentUser){let {data,error}=await db.from("profiles").select("*").eq("user_id",currentUser.id).maybeSingle();if(error)console.error(error);profile=data||{user_id:currentUser.id,display_name:currentUser.user_metadata?.display_name||currentUser.email,username:""};}
+ updateAccount();await loadPosts();
+ const routeName=decodeURIComponent(location.pathname.split("/").pop()||"");
+ if(routeName.startsWith("@")){await openProfile(routeName.slice(1),false)}
+}
+db.auth.onAuthStateChange(()=>{setTimeout(loadSession,0)});
+async function loadPosts(){
+ if(!currentUser){renderFeed([]);return}
+ const {data,error}=await db.from("posts").select("id,user_id,content,image_url,created_at,profiles!posts_user_profile_fk(user_id,display_name,avatar_url,username,is_dev),likes(user_id),comments(id),reposts(user_id)").order("created_at",{ascending:false}).limit(50);
+ if(error){console.error(error);$("feed").innerHTML=`<div class="empty"><strong>Não foi possível carregar o feed.</strong>Confira a estrutura e as permissões do banco de dados.<br><small>${esc(error.message)}</small></div>`;return}
+ renderFeed(data||[]);
+}
+function renderFeed(posts){
+ if(!currentUser){$("feed").innerHTML='<div class="empty"><strong>Bem-vindo à HandMask</strong>Entre na sua conta para visualizar o feed, publicar fotos e interagir.</div>';return}
+ if(!posts.length){$("feed").innerHTML='<div class="empty"><strong>Seu feed está começando!</strong>Seja a primeira pessoa a compartilhar uma ideia.</div>';return}
+ $("feed").innerHTML=posts.map(p=>{
+  const author=p.profiles||{},liked=(p.likes||[]).some(x=>x.user_id===currentUser.id),reposted=(p.reposts||[]).some(x=>x.user_id===currentUser.id);
+  return `<article class="post post-wrap" data-post="${p.id}">
+   <div class="post-head">${avatarHTML(author)}<div class="post-meta"><div class="post-name"><a class="profile-name-link" data-profile="${esc(author.username||"usuario")}" href="${profilePath(author.username||"usuario")}">${esc(author.display_name||"Usuário HandMask")}</a> ${verifiedBadge(author.user_id)} ${devBadge(author.is_dev)}</div><div class="post-handle">@${esc(author.username||"usuario")} · ${new Date(p.created_at).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}</div></div>
+   <button class="more menu-toggle" aria-label="Mais opções">⋯</button><div class="post-menu"><button data-action="card">▧ Baixar card HandMask</button><button data-action="photo" ${p.image_url?"":"disabled"}>↓ Baixar foto original</button><button data-action="share">↗ Compartilhar</button>${p.user_id===currentUser.id?'<button data-action="delete">Excluir publicação</button>':''}</div></div>
+   ${p.content?`<div class="post-text">${esc(p.content)}</div>`:""}${p.image_url?`<img class="post-image zoomable-image" data-zoom-src="${esc(p.image_url)}" src="${esc(p.image_url)}" alt="Abrir foto em tamanho ampliado" loading="lazy">`:""}
+   <div class="post-actions"><button class="${liked?"liked":""}" data-action="like">♡ <span>${(p.likes||[]).length}</span> Curtida</button><button data-action="comment">♧ <span>${(p.comments||[]).length}</span> Comentário</button><button class="${reposted?"reposted":""}" data-action="repost">⇄ <span>${(p.reposts||[]).length}</span> Republicação</button><button data-action="share">↗ Compartilhar</button></div><div class="inline-comments" id="comments-${p.id}"></div>
+  </article>`;
+ }).join("");
+}
+$("feed").addEventListener("click",async e=>{
+ const btn=e.target.closest("[data-action],.menu-toggle");if(!btn)return;const article=btn.closest("[data-post]"),id=article?.dataset.post;if(!id)return;
+ if(btn.classList.contains("menu-toggle")){article.querySelector(".post-menu").classList.toggle("open");return}
+ const action=btn.dataset.action;
+ if(action==="like"){const exists=btn.classList.contains("liked");const q=exists?db.from("likes").delete().eq("post_id",id).eq("user_id",currentUser.id):db.from("likes").insert({post_id:id,user_id:currentUser.id});const {error}=await q;if(error)toast(error.message);else loadPosts()}
+ if(action==="repost"){const exists=btn.classList.contains("reposted");const q=exists?db.from("reposts").delete().eq("post_id",id).eq("user_id",currentUser.id):db.from("reposts").insert({post_id:id,user_id:currentUser.id});const {error}=await q;if(error)toast(error.message);else loadPosts()}
+ if(action==="comment"){activeCommentPost=id;const panel=article.querySelector(".inline-comments");panel.classList.toggle("open");if(panel.classList.contains("open"))await loadInlineComments(id,panel)}
+ if(action==="card")downloadCard(article);
+ if(action==="photo"){const img=article.querySelector(".post-image");if(img)downloadImage(img.src,"handmask-foto")}
+ if(action==="share"){const url=location.origin+location.pathname+"?post="+id;if(navigator.share){navigator.share({title:"Publicação HandMask",url}).catch(()=>{})}else{await navigator.clipboard.writeText(url);toast("Link copiado!")}}
+ if(action==="delete"){if(confirm("Excluir esta publicação?")){const {error}=await db.from("posts").delete().eq("id",id).eq("user_id",currentUser.id);if(error)toast(error.message);else loadPosts()}}
+});
+async function downloadImage(url,name){try{const r=await fetch(url);const blob=await r.blob();const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name+".jpg";a.click();URL.revokeObjectURL(a.href)}catch{window.open(url,"_blank")}}
+async function downloadCard(article){
+ const pId=article.dataset.post;const {data:p}=await db.from("posts").select("*,profiles!posts_user_profile_fk(user_id,display_name,username,avatar_url,is_dev)").eq("id",pId).single();if(!p)return;
+ $("exportUser").textContent=p.profiles?.display_name||"Usuário HandMask";$("exportHandle").textContent="@"+(p.profiles?.username||"usuario")+" · HandMask";
+ $("exportText").textContent=p.content||"";const photo=$("exportPhoto");photo.classList.toggle("hidden",!p.image_url);if(p.image_url)photo.src=p.image_url;
+ try{const canvas=await html2canvas($("cardExport"),{backgroundColor:"#0c0914",scale:2,useCORS:true});const a=document.createElement("a");a.download="handmask-publicacao.png";a.href=canvas.toDataURL("image/png");a.click();toast("Card baixado!")}catch(err){console.error(err);toast("Não foi possível gerar o card. Verifique se a foto permite acesso externo.")}
+}
+function profilePath(username){const base=location.pathname.slice(0,location.pathname.lastIndexOf("/")+1);return base+"@"+encodeURIComponent(username)}
+function profileLink(username){return location.origin+profilePath(username)}
+async function openProfile(username,changeUrl=true){
+ if(!username){toast("Este perfil ainda não tem arroba.");return}
+ const {data:userProfile,error}=await db.from("profiles").select("*").ilike("username",username).maybeSingle();
+ if(error||!userProfile){toast("Perfil não encontrado.");return}
+ viewedProfile=userProfile;
+ if(changeUrl)history.pushState({profile:username},"",profilePath(username));
+ showProfile(userProfile);
+}
+async function showProfile(p){
+ $("composer").classList.add("hidden");$("feed").classList.add("hidden");$("profilePage").classList.remove("hidden");
+ const own=currentUser&&p.user_id===currentUser.id;
+ $("profileDisplayName").innerHTML=`${esc(p.display_name||"Usuário HandMask")} ${verifiedBadge(p.user_id)} ${devBadge(p.is_dev,true)}`;
+ $("profileUsername").textContent="@"+(p.username||"usuario");
+ $("profileBio").textContent=p.bio||"Este perfil ainda não adicionou uma bio.";
+ $("profileUrl").textContent=profileLink(p.username||"usuario");
+ $("profileAvatar").innerHTML=p.avatar_url?`<img class="profile-big-avatar" src="${esc(p.avatar_url)}" alt="Foto de perfil">`:esc(initials(p.display_name||"HandMask"));
+ $("editProfileButton").classList.toggle("hidden",!own);
+ $("profileActions").innerHTML=own?'<button class="secondary" id="copyProfileLink">Copiar link do perfil</button>':'<button class="primary" id="followProfile">Seguir</button><button class="secondary" id="copyProfileLink">Copiar link do perfil</button>';
+ const [{count:followers},{count:following},{count:posts}] = await Promise.all([
+  db.from("follows").select("follower_id",{count:"exact",head:true}).eq("following_id",p.user_id),
+  db.from("follows").select("following_id",{count:"exact",head:true}).eq("follower_id",p.user_id),
+  db.from("posts").select("id",{count:"exact",head:true}).eq("user_id",p.user_id)
+ ]);
+ $("profileFollowers").textContent=followers||0;$("profileFollowing").textContent=following||0;$("profilePosts").textContent=posts||0;
+ const {data:postRows,error}=await db.from("posts").select("id,user_id,content,image_url,created_at,profiles!posts_user_profile_fk(user_id,display_name,avatar_url,username,is_dev),likes(user_id),comments(id),reposts(user_id)").eq("user_id",p.user_id).order("created_at",{ascending:false}).limit(50);
+ $("profilePostsFeed").innerHTML=error?`<p class="muted">${esc(error.message)}</p>`:(postRows||[]).map(renderSinglePost).join("")||'<div class="empty">Ainda não há publicações.</div>';
+ const copyBtn=$("copyProfileLink");if(copyBtn)copyBtn.onclick=async()=>{await navigator.clipboard.writeText(profileLink(p.username||"usuario"));toast("Link do perfil copiado!")};
+ const followBtn=$("followProfile");if(followBtn&&!currentUser){followBtn.onclick=showAuth}else if(followBtn&&currentUser){const {data:existing}=await db.from("follows").select("follower_id").eq("follower_id",currentUser.id).eq("following_id",p.user_id).maybeSingle();followBtn.textContent=existing?"Deixar de seguir":"Seguir";followBtn.onclick=async()=>{const q=existing?db.from("follows").delete().eq("follower_id",currentUser.id).eq("following_id",p.user_id):db.from("follows").insert({follower_id:currentUser.id,following_id:p.user_id});const {error}=await q;if(error)toast(error.message);else showProfile(p)}}
+}
+function renderSinglePost(p){const author=p.profiles||{};return `<article class="post post-wrap" data-post="${p.id}"><div class="post-head">${avatarHTML(author)}<div class="post-meta"><div class="post-name"><a class="profile-name-link" data-profile="${esc(author.username||"usuario")}" href="${profilePath(author.username||"usuario")}">${esc(author.display_name||"Usuário HandMask")}</a> ${verifiedBadge(author.user_id)} ${devBadge(author.is_dev)}</div><div class="post-handle">@${esc(author.username||"usuario")}</div></div><button class="more menu-toggle">⋯</button><div class="post-menu">${p.user_id===currentUser?.id?'<button data-action="delete">Excluir hand</button>':''}</div></div>${p.content?`<div class="post-text">${esc(p.content)}</div>`:""}${p.image_url?`<img class="post-image zoomable-image" data-zoom-src="${esc(p.image_url)}" src="${esc(p.image_url)}" alt="Abrir foto em tamanho ampliado">`:""}<div class="post-actions"><button data-action="comment">♧ Comentário</button>${p.user_id===currentUser?.id?'<button data-action="delete">Excluir hand</button>':''}</div><div class="inline-comments" id="comments-${p.id}"></div></article>`}
+let croppedAvatarBlob=null, cropImage=null, cropScale=1, cropX=0, cropY=0, cropDragging=false, cropLast=null;
+function drawAvatarCrop(){const c=$("avatarCropCanvas"),ctx=c.getContext("2d");ctx.clearRect(0,0,320,320);ctx.fillStyle="#090909";ctx.fillRect(0,0,320,320);if(!cropImage)return;const base=Math.max(320/cropImage.width,320/cropImage.height),w=cropImage.width*base*cropScale,h=cropImage.height*base*cropScale;ctx.save();ctx.beginPath();ctx.arc(160,160,159,0,Math.PI*2);ctx.clip();ctx.drawImage(cropImage,(320-w)/2+cropX,(320-h)/2+cropY,w,h);ctx.restore();}
+function openAvatarCrop(){if(cropImage){$("avatarCropOverlay").classList.add("open");drawAvatarCrop()}}
+$("avatarInput").onchange=e=>{const f=e.target.files[0];if(!f)return;if(!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>5*1024*1024){toast("Use JPG, PNG ou WEBP de até 5 MB.");e.target.value="";return}const img=new Image();img.onload=()=>{cropImage=img;cropScale=1;cropX=0;cropY=0;$("avatarZoom").value="1";$("avatarCropWrap").classList.remove("hidden");$("avatarCropPreview").innerHTML='<span class="muted">Ajuste o enquadramento para visualizar a foto.</span>';openAvatarCrop()};img.src=URL.createObjectURL(f)};
+$("openAvatarCrop").onclick=openAvatarCrop;$("cancelAvatarCrop").onclick=()=>$("avatarCropOverlay").classList.remove("open");
+$("avatarZoom").oninput=e=>{cropScale=Number(e.target.value);drawAvatarCrop()};
+$("avatarCropCanvas").onpointerdown=e=>{cropDragging=true;cropLast={x:e.clientX,y:e.clientY};e.currentTarget.setPointerCapture(e.pointerId)};
+$("avatarCropCanvas").onpointermove=e=>{if(!cropDragging||!cropLast)return;cropX+=e.clientX-cropLast.x;cropY+=e.clientY-cropLast.y;cropLast={x:e.clientX,y:e.clientY};drawAvatarCrop()};
+$("avatarCropCanvas").onpointerup=$("avatarCropCanvas").onpointercancel=()=>{cropDragging=false;cropLast=null};
+$("applyAvatarCrop").onclick=()=>{$("avatarCropCanvas").toBlob(b=>{croppedAvatarBlob=b;$("avatarCropPreview").innerHTML='<img alt="Prévia da foto recortada" style="width:76px;height:76px;border-radius:50%;object-fit:cover" src="'+URL.createObjectURL(b)+'">';$("avatarCropOverlay").classList.remove("open");toast("Imagem cortada. Agora clique em Salvar alterações.")},"image/jpeg",.92)};
+$("editProfileButton").onclick=()=>{if(!profile)return;$("editDisplayName").value=profile.display_name||"";$("editUsername").value=profile.username||"";$("editBio").value=profile.bio||"";$("avatarInput").value="";$("avatarCropWrap").classList.add("hidden");croppedAvatarBlob=null;const n=profile.name_changed_at?new Date(profile.name_changed_at).getTime():0,u=profile.username_changed_at?new Date(profile.username_changed_at).getTime():0;const now=Date.now();$("editDisplayName").disabled=!!(n&&now-n<7*86400000);$("editUsername").disabled=!!(u&&now-u<30*86400000);$("usernameCooldown").textContent=[n&&now-n<7*86400000?`Você poderá mudar o nome novamente em ${new Date(n+7*86400000).toLocaleDateString("pt-BR")}.`:"Nome: alteração permitida a cada 7 dias.",u&&now-u<30*86400000?`Você poderá mudar o @ novamente em ${new Date(u+30*86400000).toLocaleDateString("pt-BR")}.`:"Arroba: alteração permitida a cada 30 dias."].join(" ");openModal("profileEditModal")};
+$("saveProfile").onclick=async()=>{
+ if(!currentUser)return;const display_name=$("editDisplayName").value.trim(),username=$("editUsername").value.trim().replace(/^@/,"").toLowerCase(),bio=$("editBio").value.trim();
+ if(!display_name||!username){toast("Preencha seu nome e arroba.");return}if(!/^[a-z0-9_.]{3,24}$/.test(username)){toast("Use 3 a 24 caracteres: letras, números, ponto ou underline.");return}
+ const now=Date.now(),oldName=profile?.display_name||"",oldUser=profile?.username||"";if(display_name!==oldName&&profile?.name_changed_at&&now-new Date(profile.name_changed_at).getTime()<7*86400000){toast("Você só pode mudar o nome uma vez a cada 7 dias.");return}if(username!==oldUser&&profile?.username_changed_at&&now-new Date(profile.username_changed_at).getTime()<30*86400000){toast("Você só pode mudar o arroba uma vez a cada 30 dias.");return}
+ let avatar_url=profile?.avatar_url||null;let file=croppedAvatarBlob;if($("avatarInput").files[0]&&!file){toast("Clique em Ajustar corte e depois em Salvar imagem.");return}
+ if(file){const path=`${currentUser.id}/${crypto.randomUUID()}.jpg`;const {error:upErr}=await db.storage.from("profile-avatars").upload(path,file,{upsert:false,contentType:"image/jpeg"});if(upErr){toast("Erro ao enviar foto: "+upErr.message);return}avatar_url=db.storage.from("profile-avatars").getPublicUrl(path).data.publicUrl}
+ else {const raw=$("avatarInput").files[0];if(raw){const img=new Image();img.src=URL.createObjectURL(raw);await img.decode();const c=document.createElement("canvas");c.width=c.height=512;c.getContext("2d").drawImage(img,0,0,512,512);const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.9));const path=`${currentUser.id}/${crypto.randomUUID()}.jpg`;const {error:upErr}=await db.storage.from("profile-avatars").upload(path,blob,{upsert:false,contentType:"image/jpeg"});if(upErr){toast("Erro ao enviar foto: "+upErr.message);return}avatar_url=db.storage.from("profile-avatars").getPublicUrl(path).data.publicUrl}}
+ const patch={display_name,username,bio,avatar_url};if(display_name!==oldName)patch.name_changed_at=new Date().toISOString();if(username!==oldUser)patch.username_changed_at=new Date().toISOString();
+ const {data,error}=await db.from("profiles").update(patch).eq("user_id",currentUser.id).select("*").single();if(error){toast(error.code==="23505"?"Esse arroba já está em uso.":error.message);return}profile=data;viewedProfile=data;updateAccount();closeModal("profileEditModal");toast("Perfil atualizado!");await showProfile(data);
+};
+window.addEventListener("popstate",()=>{const route=decodeURIComponent(location.pathname.split("/").pop()||"");if(route.startsWith("@"))openProfile(route.slice(1),false);else{$("profilePage").classList.add("hidden");$("composer").classList.remove("hidden");$("feed").classList.remove("hidden")}});
+async function loadInlineComments(id,panel){const {data,error}=await db.from("comments").select("id,content,created_at,user_id,profiles!comments_user_profile_fk(display_name,username)").eq("post_id",id).order("created_at");if(error){panel.textContent=error.message;return}panel.innerHTML=(data||[]).map(c=>`<div class="inline-comment"><a class="profile-name-link" data-profile="${esc(c.profiles?.username||"usuario")}" href="${profilePath(c.profiles?.username||"usuario")}"><strong>${esc(c.profiles?.display_name||"Usuário")}</strong></a><div>${esc(c.content)}</div></div>`).join("")+`<div class="inline-comment-form"><input placeholder="Escreva uma resposta..."><button class="primary" data-reply="${id}">Responder</button></div>`;panel.querySelector("[data-reply]").onclick=async()=>{if(!currentUser){showAuth();return}const input=panel.querySelector("input"),content=input.value.trim();if(!content)return;const {error}=await db.from("comments").insert({post_id:id,user_id:currentUser.id,content});if(error)toast(error.message);else await loadInlineComments(id,panel)}}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-profile]");if(a){e.preventDefault();openProfile(a.dataset.profile,true)}});
+$("profilePostsFeed").addEventListener("click",async e=>{const btn=e.target.closest("[data-action],.menu-toggle");if(!btn)return;const article=btn.closest("[data-post]"),id=article?.dataset.post;if(!id)return;if(btn.classList.contains("menu-toggle")){article.querySelector(".post-menu")?.classList.toggle("open");return}if(btn.dataset.action==="delete"&&currentUser&&confirm("Excluir este hand?")){const {error}=await db.from("posts").delete().eq("id",id).eq("user_id",currentUser.id);if(error)toast(error.message);else showProfile(profile)}if(btn.dataset.action==="comment"){const panel=article.querySelector(".inline-comments");panel.classList.toggle("open");if(panel.classList.contains("open"))await loadInlineComments(id,panel)}});
+async function loadComments(id){const {data,error}=await db.from("comments").select("id,content,created_at,profiles!comments_user_profile_fk(display_name)").eq("post_id",id).order("created_at");if(error){$("commentList").textContent=error.message;return}$("commentList").innerHTML=(data||[]).map(c=>`<div class="comment"><strong>${esc(c.profiles?.display_name||"Usuário")}</strong>${esc(c.content)}</div>`).join("")||'<p class="muted">Ainda não há comentários.</p>'}
+$("sendComment").onclick=async()=>{const body=$("commentInput").value.trim();if(!body||!activeCommentPost)return;const {error}=await db.from("comments").insert({post_id:activeCommentPost,user_id:currentUser.id,content:body});if(error)toast(error.message);else{$("commentInput").value="";await loadComments(activeCommentPost);loadPosts()}};
+$("imageInput").onchange=e=>{const f=e.target.files[0];if(!f)return;if(!["image/jpeg","image/png","image/webp"].includes(f.type)){toast("Use uma imagem JPG, PNG ou WEBP.");return}if(f.size>8*1024*1024){toast("A foto deve ter até 8 MB.");return}selectedImage=f;$("previewImg").src=URL.createObjectURL(f);$("imagePreview").classList.remove("hidden")};
+$("removeImage").onclick=()=>{selectedImage=null;$("imageInput").value="";$("imagePreview").classList.add("hidden")};
+$("postText").oninput=()=>{$("charCount").textContent=$("postText").value.length+"/1500"};
+$("publishButton").onclick=async()=>{
+ if(!currentUser){showAuth();return}const body=$("postText").value.trim();if(!body&&!selectedImage){toast("Escreva algo ou adicione uma foto.");return}
+ $("publishButton").disabled=true;$("publishButton").textContent="Publicando...";
+ let image_url=null;
+ if(selectedImage){const ext=selectedImage.name.split(".").pop().toLowerCase(),path=`${currentUser.id}/${crypto.randomUUID()}.${ext}`;const {error:upErr}=await db.storage.from("post-images").upload(path,selectedImage,{upsert:false,contentType:selectedImage.type});if(upErr){toast("Erro ao enviar foto: "+upErr.message);$("publishButton").disabled=false;$("publishButton").textContent="Publicar";return}image_url=db.storage.from("post-images").getPublicUrl(path).data.publicUrl}
+ const {error}=await db.from("posts").insert({user_id:currentUser.id,content:body,image_url});
+ $("publishButton").disabled=false;$("publishButton").textContent="Publicar";
+ if(error){toast(error.message);return}$("postText").value="";$("charCount").textContent="0/1500";$("removeImage").click();toast("Publicação criada!");await loadPosts();
+};
+$("searchInput").onkeydown=e=>{if(e.key==="Enter"){const q=e.target.value.toLowerCase();document.querySelectorAll(".post").forEach(p=>p.classList.toggle("hidden",!p.innerText.toLowerCase().includes(q)))}};
+$("forYou").onclick=()=>{$("forYou").classList.add("active");$("following").classList.remove("active");loadPosts()};
+$("following").onclick=()=>{if(!currentUser){showAuth();return}toast("O feed Seguindo será ativado junto com o sistema de seguidores.");$("following").classList.add("active");$("forYou").classList.remove("active")};
+// Tema claro/escuro
+const savedTheme=localStorage.getItem("handmask-theme")||"dark";if(savedTheme==="light")document.body.classList.add("light");
+$("themeToggle").onclick=()=>{document.body.classList.toggle("light");localStorage.setItem("handmask-theme",document.body.classList.contains("light")?"light":"dark")};
+let lightboxZoom=1;function setLightboxZoom(v){lightboxZoom=Math.max(1,Math.min(4,v));$("lightboxImage").style.transform=`scale(${lightboxZoom})`;$("zoomReset").textContent=Math.round(lightboxZoom*100)+"%"}
+function openImage(src){$("lightboxImage").src=src;setLightboxZoom(1);openModal("imageLightbox")}
+$("zoomIn").onclick=()=>setLightboxZoom(lightboxZoom+.25);$("zoomOut").onclick=()=>setLightboxZoom(lightboxZoom-.25);$("zoomReset").onclick=()=>setLightboxZoom(1);
+$("lightboxImage").addEventListener("wheel",e=>{e.preventDefault();setLightboxZoom(lightboxZoom+(e.deltaY<0?.15:-.15))},{passive:false});
+document.addEventListener("click",e=>{const img=e.target.closest(".zoomable-image");if(img)openImage(img.dataset.zoomSrc||img.src)});
+function showOnlyPage(name){["home","profile","explore","communities","notifications"].forEach(k=>{const el=$(k+"Page")||$("profilePage");if(k==="profile")return});$("composer").classList.toggle("hidden",name!=="home");$("feed").classList.toggle("hidden",name!=="home");["profilePage","explorePage","communitiesPage","notificationsPage"].forEach(id=>$(id).classList.add("hidden"));if(name==="profile")$("profilePage").classList.remove("hidden");if(name==="explore")$("explorePage").classList.remove("hidden");if(name==="communities")$("communitiesPage").classList.remove("hidden");if(name==="notifications")$("notificationsPage").classList.remove("hidden");}
+async function loadExplore(q=""){const term=q.trim();let query=db.from("posts").select("id,user_id,content,image_url,created_at,profiles!posts_user_profile_fk(user_id,display_name,avatar_url,username,is_dev),likes(user_id),comments(id),reposts(user_id)").order("created_at",{ascending:false}).limit(60);if(term)query=query.ilike("content",`%${term}%`);const {data,error}=await query;$("exploreResults").innerHTML=error?`<div class="empty">${esc(error.message)}</div>`:(data||[]).map(renderSinglePost).join("")||'<div class="empty">Nenhuma publicação encontrada.</div>'}
+$("exploreSearch").oninput=()=>loadExplore($("exploreSearch").value);
+async function loadCommunities(){const {data,error}=await db.from("communities").select("id,name,description,created_at,community_members(user_id)").order("created_at",{ascending:false});if(error){$("communitiesList").innerHTML=`<div class="empty">Não foi possível carregar comunidades. Execute o SQL de atualização incluído no ZIP.<br>${esc(error.message)}</div>`;return}$("communitiesList").innerHTML=(data||[]).map(c=>{const joined=(c.community_members||[]).some(m=>m.user_id===currentUser?.id);return `<div class="community-card"><h3>${esc(c.name)}</h3><p>${esc(c.description||"Comunidade da HandMask")} · ${(c.community_members||[]).length} membros</p><button class="secondary" data-community="${c.id}" data-joined="${joined}">${joined?"Sair":"Participar"}</button></div>`}).join("")||'<div class="empty">Ainda não há comunidades. Crie a primeira!</div>'}
+$("createCommunityButton").onclick=()=>{if(!currentUser){showAuth();return}openModal("communityModal")};
+$("saveCommunity").onclick=async()=>{if(!currentUser){showAuth();return}const name=$("communityName").value.trim(),description=$("communityDescription").value.trim();if(name.length<3){toast("Use um nome com pelo menos 3 caracteres.");return}const {data,error}=await db.from("communities").insert({name,description,created_by:currentUser.id}).select("id").single();if(error){toast(error.message);return}const join=await db.from("community_members").insert({community_id:data.id,user_id:currentUser.id});if(join.error){toast(join.error.message);return}$("communityName").value="";$("communityDescription").value="";closeModal("communityModal");toast("Comunidade criada!");loadCommunities()};
+$("communitiesList").addEventListener("click",async e=>{const b=e.target.closest("[data-community]");if(!b)return;if(!currentUser){showAuth();return}const id=b.dataset.community,joined=b.dataset.joined==="true";const q=joined?db.from("community_members").delete().eq("community_id",id).eq("user_id",currentUser.id):db.from("community_members").insert({community_id:id,user_id:currentUser.id});const {error}=await q;if(error)toast(error.message);else loadCommunities()});
+async function loadNotifications(){if(!currentUser){$("notificationsList").innerHTML='<div class="empty">Entre na sua conta para ver notificações.</div>';return}const {data,error}=await db.from("notifications").select("id,kind,created_at,actor:profiles!notifications_actor_id_fkey(display_name,username)").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);if(error){$("notificationsList").innerHTML=`<div class="empty">Não foi possível carregar notificações. Execute o SQL de atualização incluído no ZIP.<br>${esc(error.message)}</div>`;return}$("notificationsList").innerHTML=(data||[]).map(n=>{const a=n.actor||{};const words={like:"curtiu sua publicação",comment:"comentou em sua publicação",follow:"começou a seguir você"};return `<div class="notification-card"><div class="avatar">${esc(initials(a.display_name||"H"))}</div><p><strong>${esc(a.display_name||"Alguém")}</strong> ${words[n.kind]||"interagiu com você"}<small>${new Date(n.created_at).toLocaleString("pt-BR")}</small></p></div>`}).join("")||'<div class="empty">Você ainda não tem notificações.</div>'}
+// substituir navegação que antes era placeholder
+ document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=async()=>{const page=b.dataset.nav;document.querySelectorAll("[data-nav]").forEach(x=>x.classList.toggle("active",x.dataset.nav===page));if(page==="profile"){if(!currentUser){showAuth();return}if(profile?.username)await openProfile(profile.username);else{const {data:ownProfile,error}=await db.from("profiles").select("*").eq("user_id",currentUser.id).maybeSingle();if(error||!ownProfile){toast("Não foi possível abrir seu perfil.");return}profile=ownProfile;viewedProfile=ownProfile;showProfile(ownProfile)}showOnlyPage("profile")}else{history.pushState({},"",location.pathname.slice(0,location.pathname.lastIndexOf("/")+1));showOnlyPage(page);if(page==="home")await loadPosts();if(page==="explore")await loadExplore();if(page==="communities")await loadCommunities();if(page==="notifications")await loadNotifications()}});
+$("openComposer").onclick=()=>{$("postText").focus();showOnlyPage("home")};$("mobileCreate").onclick=()=>{$("postText").focus();showOnlyPage("home")};
+async function continueWithGoogle(action){
+  const buttons=[$("googleSignIn"),$("googleSignUp")];
+  buttons.forEach(b=>{b.disabled=true;b.style.opacity=".65"});
+  toast(action==="signup"?"Abrindo o Google para criar sua conta...":"Abrindo o Google para entrar...");
+  const redirectTo=location.origin+location.pathname;
+  const {error}=await db.auth.signInWithOAuth({
+    provider:"google",
+    options:{redirectTo,queryParams:{prompt:"select_account"}}
+  });
+  if(error){
+    buttons.forEach(b=>{b.disabled=false;b.style.opacity="1"});
+    const msg=error.message||"Não foi possível iniciar o Google.";
+    toast(msg.toLowerCase().includes("provider")?"Login Google indisponível. Confira se Google está ativado no Supabase → Authentication → Providers.":msg);
+  }
+}
+$("googleSignIn").onclick=()=>continueWithGoogle("login");
+$("googleSignUp").onclick=()=>continueWithGoogle("signup");
+
+loadSession();
+</script>
+</body>
+</html>
